@@ -137,10 +137,36 @@
   border: 2px solid black;
   box-shadow: 3px 12px 50px black;
 }
+.mapButtons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
 
+.mapBtn {
+  padding: 8px 24px;
+  border: 1px solid #333;
+  background: #fff;
+  color: #333;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s, color 0.2s;
+}
 
+.mapBtn:hover {
+  background: #eee;
+}
 
+.mapBtnActive {
+  background: #333;
+  color: #fff;
+}
 
+.mapBtnActive:hover {
+  background: #333;
+}
 
 
 

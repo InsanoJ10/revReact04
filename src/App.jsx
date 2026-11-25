@@ -1,8 +1,28 @@
+import { useState } from "react";
 import s from "./App.module.css";
 import { Menu } from "./components/menu";
-import alan from "../public/images/alan.jpg"
-import img from "../public/images/img.jpg"
+import alan from "../public/images/alan.jpg";
+import img from "../public/images/img.jpg";
+import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import "leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility.css";
+import "leaflet-defaulticon-compatibility";
+
+const tiles = {
+  mapa: {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  },
+  satelite: {
+    attribution:
+      "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  },
+};
 function App() {
+  const position = [51.505, -0.09];
+  const [tipoMapa, setTipoMapa] = useState("mapa");
   return (
     <>
       <Menu />
@@ -23,7 +43,6 @@ function App() {
           </div>
         </div>
 
-
         <div className={s.section2}>
           <iframe
             className={s.vid}
@@ -35,7 +54,6 @@ function App() {
             allowfullscreen
           ></iframe>
         </div>
-
 
         <div className={s.section3}>
           <div>
@@ -57,8 +75,8 @@ function App() {
             </p>
           </div>
         </div>
-            <div className={s.section4}>
-              <div className={s.card1}>
+        <div className={s.section4}>
+          <div className={s.card1}>
             <h2 className={s.tituloSection3}>Alguma coisa</h2>
             <p className={s.textSection3}>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda
@@ -66,8 +84,8 @@ function App() {
               animi laboriosam laudantium doloribus repellat non reprehenderit
               incidunt cupiditate perspiciatis harum praesentium!
             </p>
-            </div>
-        <div className={s.card2}>
+          </div>
+          <div className={s.card2}>
             <h2 className={s.tituloSection3}>Alguma coisa</h2>
             <p className={s.textSection3}>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda
@@ -75,17 +93,53 @@ function App() {
               animi laboriosam laudantium doloribus repellat non reprehenderit
               incidunt cupiditate perspiciatis harum praesentium!
             </p>
+          </div>
+          <div className={s.card3}>
+            <h2 className={s.tituloSection3}>Alguma coisa</h2>
+            <p className={s.textSection3}>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda
+              quae minus voluptatum nemo neque sit voluptates? Eaque, tenetur
+              animi laboriosam laudantium doloribus repellat non reprehenderit
+              incidunt cupiditate perspiciatis harum praesentium!
+            </p>
+          </div>
         </div>
-        <div className={s.card3}>
-            <h2 className={s.tituloSection3}>Alguma coisa</h2>
-            <p className={s.textSection3}>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda
-              quae minus voluptatum nemo neque sit voluptates? Eaque, tenetur
-              animi laboriosam laudantium doloribus repellat non reprehenderit
-              incidunt cupiditate perspiciatis harum praesentium!
-            </p>
+        <div className={s.map}>
+          <div className={s.mapButtons}>
+            <button
+              className={`${s.mapBtn} ${tipoMapa === "mapa" ? s.mapBtnActive : ""}`}
+              onClick={() => setTipoMapa("mapa")}
+            >
+              Mapa
+            </button>
+            <button
+              className={`${s.mapBtn} ${tipoMapa === "satelite" ? s.mapBtnActive : ""}`}
+              onClick={() => setTipoMapa("satelite")}
+            >
+              Satélite
+            </button>
+          </div>
+
+          <MapContainer
+            className={s.MapContainer}
+            style={{ height: "400px", width: "100%" }}
+            center={position}
+            zoom={13}
+            scrollWheelZoom={false}
+          >
+            <TileLayer
+              key={tipoMapa}
+              attribution={tiles[tipoMapa].attribution}
+              url={tiles[tipoMapa].url}
+            />
+
+            <Marker position={position}>
+              <Popup>
+                A pretty CSS3 popup. <br /> Easily customizable.
+              </Popup>
+            </Marker>
+          </MapContainer>
         </div>
-            </div>
       </div>
     </>
   );
