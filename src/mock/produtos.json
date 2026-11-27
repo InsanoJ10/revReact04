@@ -1,0 +1,32 @@
+[
+    {
+        "id": "01",
+        "imagem": "/bannerImg.webp",
+        "titulo": "Titulo 1",
+        "texto": "Texto para card 1"
+    },
+    {
+        "id": "02",
+        "imagem": "/bannerImg.webp",
+        "titulo": "Titulo 2",
+        "texto": "Texto para card 2"
+    },
+    {
+        "id": "03",
+        "imagem": "/bannerImg.webp",
+        "titulo": "Titulo 3",
+        "texto": "Texto para card 3"
+    },
+    {
+        "id": "04",
+        "imagem": "/bannerImg.webp",
+        "titulo": "Titulo 4",
+        "texto": "Texto para card 4"
+    },
+    {
+        "id": "05",
+        "imagem": "/bannerImg.webp",
+        "titulo": "Titulo 5",
+        "texto": "Texto para card 5"
+    }
+]
